@@ -1,0 +1,82 @@
+{
+  "suite_id": "full_suite",
+  "description": "Combined reproducible PressureProbe experimental suite covering Baseline, CPU, Memory, and I/O contention.",
+  "output_base_dir": "data/experiments",
+  "psi_interval_s": 1.0,
+  "cooldown_s": 10.0,
+  "repetitions": 3,
+  "conditions": [
+    {
+      "name": "baseline",
+      "condition": "baseline",
+      "pre_seconds": 15,
+      "active_seconds": 30,
+      "post_seconds": 15,
+      "probe": {
+        "workload_type": "cpu",
+        "work_units": 15000,
+        "sleep_ms": 50,
+        "warmup": 5
+      }
+    },
+    {
+      "name": "cpu",
+      "condition": "cpu",
+      "pre_seconds": 15,
+      "active_seconds": 30,
+      "post_seconds": 15,
+      "probe": {
+        "workload_type": "cpu",
+        "work_units": 15000,
+        "sleep_ms": 50,
+        "warmup": 5
+      },
+      "worker": {
+        "workers": 0,
+        "pin_cores": null
+      }
+    },
+    {
+      "name": "memory",
+      "condition": "memory",
+      "pre_seconds": 15,
+      "active_seconds": 30,
+      "post_seconds": 15,
+      "probe": {
+        "workload_type": "memory",
+        "work_units": 1,
+        "memory_mb": 32,
+        "sleep_ms": 50,
+        "warmup": 5
+      },
+      "worker": {
+        "target_mb": 1024,
+        "chunk_mb": 16,
+        "max_ram_fraction": 0.70,
+        "touch_interval_ms": 100.0,
+        "allow_unsafe": false
+      }
+    },
+    {
+      "name": "io",
+      "condition": "io",
+      "pre_seconds": 15,
+      "active_seconds": 30,
+      "post_seconds": 15,
+      "probe": {
+        "workload_type": "io",
+        "work_units": 4,
+        "io_kb": 64,
+        "sleep_ms": 50,
+        "warmup": 5
+      },
+      "worker": {
+        "workers": 2,
+        "file_size_mb": 64,
+        "block_size_kb": 64,
+        "mode": "write_sync"
+      }
+    }
+  ]
+}
+

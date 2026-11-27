@@ -1,0 +1,46 @@
+{
+  "suite_id": "memory_experiment",
+  "description": "Controlled Memory contention suite: 3x Baseline and 3x page-stride memory pressure with 0.70 max_ram_fraction safety cap. Tune worker.target_mb to ~60-65% of your Linux VM RAM before running.",
+  "output_base_dir": "data/experiments",
+  "psi_interval_s": 1.0,
+  "cooldown_s": 10.0,
+  "repetitions": 3,
+  "conditions": [
+    {
+      "name": "baseline",
+      "condition": "baseline",
+      "pre_seconds": 15,
+      "active_seconds": 30,
+      "post_seconds": 15,
+      "probe": {
+        "workload_type": "memory",
+        "work_units": 1,
+        "memory_mb": 32,
+        "sleep_ms": 50,
+        "warmup": 5
+      }
+    },
+    {
+      "name": "memory",
+      "condition": "memory",
+      "pre_seconds": 15,
+      "active_seconds": 30,
+      "post_seconds": 15,
+      "probe": {
+        "workload_type": "memory",
+        "work_units": 1,
+        "memory_mb": 32,
+        "sleep_ms": 50,
+        "warmup": 5
+      },
+      "worker": {
+        "target_mb": 1024,
+        "chunk_mb": 16,
+        "max_ram_fraction": 0.70,
+        "touch_interval_ms": 100.0,
+        "allow_unsafe": false
+      }
+    }
+  ]
+}
+
